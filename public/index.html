@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora Completa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2 class="logo">Calculadora</h2>
+      <nav class="tabs" role="tablist" aria-label="Calculadora abas">
+        <button class="tab active" data-tab="basica" role="tab">Operações básicas</button>
+        <button class="tab" data-tab="primeiro" role="tab">1º Grau</button>
+        <button class="tab" data-tab="segundo" role="tab">2º Grau</button>
+      </nav>
+      <div class="hint">Clique nas abas para trocar de modo</div>
+    </aside>
+
+    <main class="main">
+      <!-- container da calculadora -->
+      <section id="basica" class="panel active" role="tabpanel">
+        <div class="calc">
+          <div class="display-wrap">
+            <label class="small-label">Expressão</label>
+            <input id="display-basica" class="display" readonly value="">
+            <div class="result" id="result-basica">—</div>
+          </div>
+
+          <div class="fields">
+            <input id="a-basica" type="text" placeholder="A" class="field small"/>
+            <select id="op-basica" class="field small">
+              <option value="+">+</option>
+              <option value="-">-</option>
+              <option value="*">*</option>
+              <option value="/">/</option>
+            </select>
+            <input id="b-basica" type="text" placeholder="B" class="field small"/>
+          </div>
+
+          <div class="keypad" data-keypad="basica">
+            <!-- keypad grid -->
+            <button class="btn num">7</button>
+            <button class="btn num">8</button>
+            <button class="btn num">9</button>
+            <button class="btn op">⌫</button>
+
+            <button class="btn num">4</button>
+            <button class="btn num">5</button>
+            <button class="btn num">6</button>
+            <button class="btn op">C</button>
+
+            <button class="btn num">1</button>
+            <button class="btn num">2</button>
+            <button class="btn num">3</button>
+            <button class="btn action" id="equals-basica">=</button>
+
+            <button class="btn num zero">0</button>
+            <button class="btn num">.</button>
+            <button class="btn op switch-focus" data-focus="a-basica">A</button>
+            <button class="btn op switch-focus" data-focus="b-basica">B</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="primeiro" class="panel" role="tabpanel" hidden>
+        <div class="calc">
+          <div class="display-wrap">
+            <label class="small-label">a · x + b</label>
+            <input id="display-primeiro" class="display" readonly value="">
+            <div class="result" id="result-primeiro">—</div>
+          </div>
+
+          <div class="fields">
+            <!-- ordem a, x, b -->
+            <input id="a-primeiro" type="text" placeholder="a" class="field small"/>
+            <input id="x-primeiro" type="text" placeholder="x" class="field small"/>
+            <input id="b-primeiro" type="text" placeholder="b" class="field small"/>
+          </div>
+
+          <div class="keypad" data-keypad="primeiro">
+            <button class="btn num">7</button>
+            <button class="btn num">8</button>
+            <button class="btn num">9</button>
+            <button class="btn op">⌫</button>
+
+            <button class="btn num">4</button>
+            <button class="btn num">5</button>
+            <button class="btn num">6</button>
+            <button class="btn op">C</button>
+
+            <button class="btn num">1</button>
+            <button class="btn num">2</button>
+            <button class="btn num">3</button>
+            <button class="btn action" id="equals-primeiro">=</button>
+
+            <button class="btn num zero">0</button>
+            <button class="btn num">.</button>
+            <button class="btn op switch-focus" data-focus="a-primeiro">A</button>
+            <button class="btn op switch-focus" data-focus="x-primeiro">X</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="segundo" class="panel" role="tabpanel" hidden>
+        <div class="calc">
+          <div class="display-wrap">
+            <label class="small-label">a · x² + b · x + c</label>
+            <input id="display-segundo" class="display" readonly value="">
+            <div class="result" id="result-segundo">—</div>
+          </div>
+
+          <div class="fields">
+            <!-- ordem a, x, b, c -->
+            <input id="a-segundo" type="text" placeholder="a" class="field small"/>
+            <input id="x-segundo" type="text" placeholder="x" class="field small"/>
+            <input id="b-segundo" type="text" placeholder="b" class="field small"/>
+            <input id="c-segundo" type="text" placeholder="c" class="field small"/>
+          </div>
+
+          <div class="keypad" data-keypad="segundo">
+            <button class="btn num">7</button>
+            <button class="btn num">8</button>
+            <button class="btn num">9</button>
+            <button class="btn op">⌫</button>
+
+            <button class="btn num">4</button>
+            <button class="btn num">5</button>
+            <button class="btn num">6</button>
+            <button class="btn op">C</button>
+
+            <button class="btn num">1</button>
+            <button class="btn num">2</button>
+            <button class="btn num">3</button>
+            <button class="btn action" id="equals-segundo">=</button>
+
+            <button class="btn num zero">0</button>
+            <button class="btn num">.</button>
+            <button class="btn op switch-focus" data-focus="a-segundo">A</button>
+            <button class="btn op switch-focus" data-focus="x-segundo">X</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
